@@ -1,0 +1,900 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PDF Toolkit Pro - All-in-One PDF Tools</title>
+    <style>
+        :root {
+            --color-white: rgba(255, 255, 255, 1);
+            --color-black: rgba(0, 0, 0, 1);
+            --color-cream-50: rgba(252, 252, 249, 1);
+            --color-cream-100: rgba(255, 255, 253, 1);
+            --color-gray-200: rgba(245, 245, 245, 1);
+            --color-gray-300: rgba(167, 169, 169, 1);
+            --color-gray-400: rgba(119, 124, 124, 1);
+            --color-slate-500: rgba(98, 108, 113, 1);
+            --color-brown-600: rgba(94, 82, 64, 1);
+            --color-charcoal-700: rgba(31, 33, 33, 1);
+            --color-charcoal-800: rgba(38, 40, 40, 1);
+            --color-slate-900: rgba(19, 52, 59, 1);
+            --color-teal-300: rgba(50, 184, 198, 1);
+            --color-teal-500: rgba(33, 128, 141, 1);
+            --color-teal-600: rgba(29, 116, 128, 1);
+            --color-red-400: rgba(255, 84, 89, 1);
+            --color-red-500: rgba(192, 21, 47, 1);
+            
+            --color-background: var(--color-cream-50);
+            --color-surface: var(--color-cream-100);
+            --color-text: var(--color-slate-900);
+            --color-text-secondary: var(--color-slate-500);
+            --color-primary: #e74c3c;
+            --color-primary-hover: #c0392b;
+            --color-primary-active: #a93226;
+            --color-border: rgba(var(--color-brown-600-rgb), 0.2);
+            --color-brown-600-rgb: 94, 82, 64;
+            
+            --color-bg-1: rgba(231, 76, 60, 0.08);
+            --color-bg-2: rgba(52, 152, 219, 0.08);
+            --color-bg-3: rgba(46, 204, 113, 0.08);
+            --color-bg-4: rgba(155, 89, 182, 0.08);
+            --color-bg-5: rgba(241, 196, 15, 0.08);
+            --color-bg-6: rgba(230, 126, 34, 0.08);
+            
+            --font-family-base: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            --radius-base: 8px;
+            --radius-lg: 12px;
+            --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.04), 0 1px 2px rgba(0, 0, 0, 0.02);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.04), 0 2px 4px -1px rgba(0, 0, 0, 0.02);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --color-background: var(--color-charcoal-700);
+                --color-surface: var(--color-charcoal-800);
+                --color-text: var(--color-gray-200);
+                --color-text-secondary: rgba(167, 169, 169, 0.7);
+                --color-border: rgba(119, 124, 124, 0.3);
+            }
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-family-base);
+            background-color: var(--color-background);
+            color: var(--color-text);
+            line-height: 1.6;
+        }
+
+        .navbar {
+            background: var(--color-surface);
+            padding: 1rem 2rem;
+            box-shadow: var(--shadow-sm);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid var(--color-border);
+        }
+
+        .navbar-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--color-primary);
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            font-size: 2rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--color-text);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--color-primary);
+        }
+
+        .hero {
+            text-align: center;
+            padding: 4rem 2rem;
+            background: linear-gradient(135deg, var(--color-bg-1), var(--color-bg-2));
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: var(--color-text);
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            color: var(--color-text-secondary);
+            max-width: 600px;
+            margin: 0 auto 2rem;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 3rem 2rem;
+        }
+
+        .tools-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .tool-card {
+            background: var(--color-surface);
+            border-radius: var(--radius-lg);
+            padding: 2rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+            box-shadow: var(--shadow-md);
+        }
+
+        .tool-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--color-primary);
+        }
+
+        .tool-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .tool-card h3 {
+            font-size: 1.25rem;
+            margin-bottom: 0.5rem;
+            color: var(--color-text);
+        }
+
+        .tool-card p {
+            font-size: 0.9rem;
+            color: var(--color-text-secondary);
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: var(--color-surface);
+            border-radius: var(--radius-lg);
+            padding: 2rem;
+            max-width: 600px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .modal-title {
+            font-size: 1.5rem;
+            color: var(--color-text);
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            font-size: 2rem;
+            cursor: pointer;
+            color: var(--color-text-secondary);
+            line-height: 1;
+            padding: 0;
+            width: 32px;
+            height: 32px;
+        }
+
+        .close-btn:hover {
+            color: var(--color-primary);
+        }
+
+        .upload-area {
+            border: 2px dashed var(--color-border);
+            border-radius: var(--radius-base);
+            padding: 3rem 2rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-bottom: 1.5rem;
+        }
+
+        .upload-area:hover {
+            border-color: var(--color-primary);
+            background: var(--color-bg-1);
+        }
+
+        .upload-area.dragover {
+            border-color: var(--color-primary);
+            background: var(--color-bg-1);
+        }
+
+        .upload-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: var(--color-primary);
+        }
+
+        .file-input {
+            display: none;
+        }
+
+        .file-list {
+            margin-top: 1rem;
+        }
+
+        .file-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1rem;
+            background: var(--color-bg-2);
+            border-radius: var(--radius-base);
+            margin-bottom: 0.5rem;
+        }
+
+        .file-info {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .file-icon {
+            font-size: 1.5rem;
+        }
+
+        .file-name {
+            font-weight: 500;
+        }
+
+        .remove-file {
+            background: var(--color-red-500);
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: var(--radius-base);
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .remove-file:hover {
+            background: var(--color-red-400);
+        }
+
+        .btn {
+            padding: 0.75rem 2rem;
+            font-size: 1rem;
+            font-weight: 600;
+            border: none;
+            border-radius: var(--radius-base);
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-primary {
+            background: var(--color-primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--color-primary-hover);
+        }
+
+        .btn-primary:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .btn-block {
+            width: 100%;
+        }
+
+        .options-section {
+            margin: 1.5rem 0;
+            padding: 1.5rem;
+            background: var(--color-bg-3);
+            border-radius: var(--radius-base);
+        }
+
+        .option-group {
+            margin-bottom: 1rem;
+        }
+
+        .option-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+        .option-group select,
+        .option-group input {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-base);
+            background: var(--color-surface);
+            color: var(--color-text);
+            font-size: 1rem;
+        }
+
+        .features-section {
+            background: var(--color-bg-4);
+            padding: 4rem 2rem;
+            margin-top: 3rem;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .feature-item {
+            text-align: center;
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .feature-item h3 {
+            font-size: 1.25rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .footer {
+            background: var(--color-surface);
+            padding: 2rem;
+            text-align: center;
+            border-top: 1px solid var(--color-border);
+            margin-top: 4rem;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: var(--color-bg-2);
+            border-radius: 4px;
+            overflow: hidden;
+            margin-top: 1rem;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--color-primary);
+            width: 0%;
+            transition: width 0.3s;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .tools-grid {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            }
+
+            .nav-links {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="navbar-content">
+            <a href="#" class="logo">
+                <span class="logo-icon">❤️</span>
+                <span>PDF Toolkit</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="#tools">Tools</a></li>
+                <li><a href="#features">Features</a></li>
+                <li><a href="#about">About</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <h1>Every tool you need to work with PDFs in one place</h1>
+        <p>Free and easy to use online PDF tools for merging, splitting, compressing, converting, and editing PDF documents</p>
+    </section>
+
+    <div class="container" id="tools">
+        <div class="tools-grid">
+            <div class="tool-card" onclick="openTool('merge')" style="background: var(--color-bg-1)">
+                <div class="tool-icon">📑</div>
+                <h3>Merge PDF</h3>
+                <p>Combine multiple PDFs into one document</p>
+            </div>
+
+            <div class="tool-card" onclick="openTool('split')" style="background: var(--color-bg-2)">
+                <div class="tool-icon">✂️</div>
+                <h3>Split PDF</h3>
+                <p>Extract pages from your PDF</p>
+            </div>
+
+            <div class="tool-card" onclick="openTool('compress')" style="background: var(--color-bg-3)">
+                <div class="tool-icon">🗜️</div>
+                <h3>Compress PDF</h3>
+                <p>Reduce file size of your PDF</p>
+            </div>
+
+            <div class="tool-card" onclick="openTool('jpg-to-pdf')" style="background: var(--color-bg-4)">
+                <div class="tool-icon">🖼️</div>
+                <h3>JPG to PDF</h3>
+                <p>Convert JPG images to PDF</p>
+            </div>
+
+            <div class="tool-card" onclick="openTool('pdf-to-jpg')" style="background: var(--color-bg-5)">
+                <div class="tool-icon">📸</div>
+                <h3>PDF to JPG</h3>
+                <p>Convert PDF pages to images</p>
+            </div>
+
+            <div class="tool-card" onclick="openTool('word-to-pdf')" style="background: var(--color-bg-6)">
+                <div class="tool-icon">📄</div>
+                <h3>Word to PDF</h3>
+                <p>Convert Word documents to PDF</p>
+            </div>
+
+            <div class="tool-card" onclick="openTool('pdf-to-word')" style="background: var(--color-bg-1)">
+                <div class="tool-icon">📝</div>
+                <h3>PDF to Word</h3>
+                <p>Convert PDF to editable Word</p>
+            </div>
+
+            <div class="tool-card" onclick="openTool('rotate')" style="background: var(--color-bg-2)">
+                <div class="tool-icon">🔄</div>
+                <h3>Rotate PDF</h3>
+                <p>Rotate pages in your PDF</p>
+            </div>
+
+            <div class="tool-card" onclick="openTool('unlock')" style="background: var(--color-bg-3)">
+                <div class="tool-icon">🔓</div>
+                <h3>Unlock PDF</h3>
+                <p>Remove password from PDF</p>
+            </div>
+
+            <div class="tool-card" onclick="openTool('protect')" style="background: var(--color-bg-4)">
+                <div class="tool-icon">🔒</div>
+                <h3>Protect PDF</h3>
+                <p>Add password to your PDF</p>
+            </div>
+
+            <div class="tool-card" onclick="openTool('sign')" style="background: var(--color-bg-5)">
+                <div class="tool-icon">✍️</div>
+                <h3>Sign PDF</h3>
+                <p>Add your signature to PDF</p>
+            </div>
+
+            <div class="tool-card" onclick="openTool('watermark')" style="background: var(--color-bg-6)">
+                <div class="tool-icon">💧</div>
+                <h3>Watermark PDF</h3>
+                <p>Add watermark to your PDF</p>
+            </div>
+        </div>
+    </div>
+
+    <section class="features-section" id="features">
+        <div class="container">
+            <h2 style="text-align: center; font-size: 2rem; margin-bottom: 3rem;">Why Choose PDF Toolkit?</h2>
+            <div class="features-grid">
+                <div class="feature-item">
+                    <div class="feature-icon">🆓</div>
+                    <h3>100% Free</h3>
+                    <p>All tools are completely free to use with no hidden charges</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">🔒</div>
+                    <h3>Secure</h3>
+                    <p>Your files are processed in your browser for maximum security</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">⚡</div>
+                    <h3>Fast</h3>
+                    <p>Lightning-fast processing with no upload delays</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">📱</div>
+                    <h3>Works Everywhere</h3>
+                    <p>Use on any device - desktop, tablet, or mobile</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <p>&copy; 2025 PDF Toolkit Pro. All rights reserved. Made with ❤️ for PDF lovers</p>
+    </footer>
+
+    <div class="modal" id="toolModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title" id="modalTitle">PDF Tool</h2>
+                <button class="close-btn" onclick="closeModal()">&times;</button>
+            </div>
+
+            <div class="upload-area" id="uploadArea" onclick="document.getElementById('fileInput').click()">
+                <div class="upload-icon">📤</div>
+                <h3>Select PDF files</h3>
+                <p>or drag and drop files here</p>
+                <input type="file" id="fileInput" class="file-input" accept=".pdf,image/*,.doc,.docx" multiple>
+            </div>
+
+            <div class="file-list" id="fileList"></div>
+
+            <div class="options-section" id="optionsSection" style="display: none;"></div>
+
+            <div class="progress-bar" id="progressBar" style="display: none;">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+
+            <button class="btn btn-primary btn-block" id="processBtn" onclick="processFiles()" disabled>
+                Process Files
+            </button>
+        </div>
+    </div>
+
+    <script>
+        let currentTool = '';
+        let selectedFiles = [];
+
+        const toolConfigs = {
+            'merge': {
+                title: 'Merge PDF Files',
+                icon: '📑',
+                accept: '.pdf',
+                multiple: true,
+                description: 'Combine multiple PDF files into one document'
+            },
+            'split': {
+                title: 'Split PDF',
+                icon: '✂️',
+                accept: '.pdf',
+                multiple: false,
+                description: 'Extract specific pages from your PDF',
+                options: `
+                    <div class="option-group">
+                        <label>Split Mode:</label>
+                        <select id="splitMode">
+                            <option value="range">Page Range</option>
+                            <option value="all">Extract All Pages</option>
+                            <option value="every">Every N Pages</option>
+                        </select>
+                    </div>
+                    <div class="option-group">
+                        <label>Page Range (e.g., 1-5, 7, 9-12):</label>
+                        <input type="text" id="pageRange" placeholder="1-5">
+                    </div>
+                `
+            },
+            'compress': {
+                title: 'Compress PDF',
+                icon: '🗜️',
+                accept: '.pdf',
+                multiple: false,
+                description: 'Reduce file size while maintaining quality',
+                options: `
+                    <div class="option-group">
+                        <label>Compression Level:</label>
+                        <select id="compressionLevel">
+                            <option value="low">Low (Best Quality)</option>
+                            <option value="medium">Medium (Recommended)</option>
+                            <option value="high">High (Smallest Size)</option>
+                        </select>
+                    </div>
+                `
+            },
+            'jpg-to-pdf': {
+                title: 'JPG to PDF',
+                icon: '🖼️',
+                accept: 'image/*',
+                multiple: true,
+                description: 'Convert images to PDF format'
+            },
+            'pdf-to-jpg': {
+                title: 'PDF to JPG',
+                icon: '📸',
+                accept: '.pdf',
+                multiple: false,
+                description: 'Convert PDF pages to JPG images',
+                options: `
+                    <div class="option-group">
+                        <label>Image Quality:</label>
+                        <select id="imageQuality">
+                            <option value="low">Low (72 DPI)</option>
+                            <option value="medium">Medium (150 DPI)</option>
+                            <option value="high">High (300 DPI)</option>
+                        </select>
+                    </div>
+                `
+            },
+            'word-to-pdf': {
+                title: 'Word to PDF',
+                icon: '📄',
+                accept: '.doc,.docx',
+                multiple: true,
+                description: 'Convert Word documents to PDF'
+            },
+            'pdf-to-word': {
+                title: 'PDF to Word',
+                icon: '📝',
+                accept: '.pdf',
+                multiple: false,
+                description: 'Convert PDF to editable Word document'
+            },
+            'rotate': {
+                title: 'Rotate PDF',
+                icon: '🔄',
+                accept: '.pdf',
+                multiple: false,
+                description: 'Rotate pages in your PDF',
+                options: `
+                    <div class="option-group">
+                        <label>Rotation Angle:</label>
+                        <select id="rotationAngle">
+                            <option value="90">90° Clockwise</option>
+                            <option value="180">180°</option>
+                            <option value="270">270° (90° Counter-clockwise)</option>
+                        </select>
+                    </div>
+                    <div class="option-group">
+                        <label>Apply to Pages:</label>
+                        <select id="rotatePages">
+                            <option value="all">All Pages</option>
+                            <option value="even">Even Pages</option>
+                            <option value="odd">Odd Pages</option>
+                            <option value="custom">Custom Range</option>
+                        </select>
+                    </div>
+                `
+            },
+            'unlock': {
+                title: 'Unlock PDF',
+                icon: '🔓',
+                accept: '.pdf',
+                multiple: false,
+                description: 'Remove password protection from PDF',
+                options: `
+                    <div class="option-group">
+                        <label>Current Password:</label>
+                        <input type="password" id="currentPassword" placeholder="Enter PDF password">
+                    </div>
+                `
+            },
+            'protect': {
+                title: 'Protect PDF',
+                icon: '🔒',
+                accept: '.pdf',
+                multiple: false,
+                description: 'Add password protection to your PDF',
+                options: `
+                    <div class="option-group">
+                        <label>New Password:</label>
+                        <input type="password" id="newPassword" placeholder="Enter password">
+                    </div>
+                    <div class="option-group">
+                        <label>Confirm Password:</label>
+                        <input type="password" id="confirmPassword" placeholder="Confirm password">
+                    </div>
+                `
+            },
+            'sign': {
+                title: 'Sign PDF',
+                icon: '✍️',
+                accept: '.pdf',
+                multiple: false,
+                description: 'Add your signature to the PDF',
+                options: `
+                    <div class="option-group">
+                        <label>Signature Text:</label>
+                        <input type="text" id="signatureText" placeholder="Your Name">
+                    </div>
+                    <div class="option-group">
+                        <label>Signature Position:</label>
+                        <select id="signaturePosition">
+                            <option value="bottom-right">Bottom Right</option>
+                            <option value="bottom-left">Bottom Left</option>
+                            <option value="top-right">Top Right</option>
+                            <option value="top-left">Top Left</option>
+                        </select>
+                    </div>
+                `
+            },
+            'watermark': {
+                title: 'Watermark PDF',
+                icon: '💧',
+                accept: '.pdf',
+                multiple: false,
+                description: 'Add watermark to your PDF',
+                options: `
+                    <div class="option-group">
+                        <label>Watermark Text:</label>
+                        <input type="text" id="watermarkText" placeholder="CONFIDENTIAL">
+                    </div>
+                    <div class="option-group">
+                        <label>Opacity:</label>
+                        <input type="range" id="watermarkOpacity" min="10" max="100" value="30">
+                    </div>
+                `
+            }
+        };
+
+        function openTool(tool) {
+            currentTool = tool;
+            const config = toolConfigs[tool];
+            
+            document.getElementById('modalTitle').textContent = config.title;
+            document.getElementById('fileInput').accept = config.accept;
+            document.getElementById('fileInput').multiple = config.multiple;
+            
+            if (config.options) {
+                document.getElementById('optionsSection').innerHTML = config.options;
+                document.getElementById('optionsSection').style.display = 'block';
+            } else {
+                document.getElementById('optionsSection').style.display = 'none';
+            }
+            
+            selectedFiles = [];
+            updateFileList();
+            document.getElementById('processBtn').disabled = true;
+            document.getElementById('toolModal').classList.add('active');
+        }
+
+        function closeModal() {
+            document.getElementById('toolModal').classList.remove('active');
+            selectedFiles = [];
+            updateFileList();
+        }
+
+        const uploadArea = document.getElementById('uploadArea');
+        const fileInput = document.getElementById('fileInput');
+
+        uploadArea.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            uploadArea.classList.add('dragover');
+        });
+
+        uploadArea.addEventListener('dragleave', () => {
+            uploadArea.classList.remove('dragover');
+        });
+
+        uploadArea.addEventListener('drop', (e) => {
+            e.preventDefault();
+            uploadArea.classList.remove('dragover');
+            const files = Array.from(e.dataTransfer.files);
+            handleFiles(files);
+        });
+
+        fileInput.addEventListener('change', (e) => {
+            const files = Array.from(e.target.files);
+            handleFiles(files);
+        });
+
+        function handleFiles(files) {
+            selectedFiles = files;
+            updateFileList();
+            document.getElementById('processBtn').disabled = files.length === 0;
+        }
+
+        function updateFileList() {
+            const fileList = document.getElementById('fileList');
+            if (selectedFiles.length === 0) {
+                fileList.innerHTML = '';
+                return;
+            }
+
+            fileList.innerHTML = selectedFiles.map((file, index) => `
+                <div class="file-item">
+                    <div class="file-info">
+                        <div class="file-icon">📄</div>
+                        <div>
+                            <div class="file-name">${file.name}</div>
+                            <div style="font-size: 0.85rem; color: var(--color-text-secondary)">
+                                ${(file.size / 1024 / 1024).toFixed(2)} MB
+                            </div>
+                        </div>
+                    </div>
+                    <button class="remove-file" onclick="removeFile(${index})">Remove</button>
+                </div>
+            `).join('');
+        }
+
+        function removeFile(index) {
+            selectedFiles.splice(index, 1);
+            updateFileList();
+            document.getElementById('processBtn').disabled = selectedFiles.length === 0;
+        }
+
+        function processFiles() {
+            const progressBar = document.getElementById('progressBar');
+            const progressFill = document.getElementById('progressFill');
+            const processBtn = document.getElementById('processBtn');
+            
+            progressBar.style.display = 'block';
+            processBtn.disabled = true;
+            
+            let progress = 0;
+            const interval = setInterval(() => {
+                progress += 10;
+                progressFill.style.width = progress + '%';
+                
+                if (progress >= 100) {
+                    clearInterval(interval);
+                    setTimeout(() => {
+                        alert(`${toolConfigs[currentTool].title} completed!\n\nNote: This is a demo. In a real application, the files would be processed and downloaded.\n\nFiles processed: ${selectedFiles.length}`);
+                        progressBar.style.display = 'none';
+                        progressFill.style.width = '0%';
+                        processBtn.disabled = false;
+                        closeModal();
+                    }, 500);
+                }
+            }, 200);
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeModal();
+            }
+        });
+    </script>
+</body>
+</html>
